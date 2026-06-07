@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Payment</title>
+<link rel="canonical" href="https://matfix61.com/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="nav-logo" href="index.html"><img class="logo-img" src="logo.png" alt="MAXFIT61 logo">MAXFIT61</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="product.html">Products</a>
+    <a href="company.html">Company</a>
+    <a href="login.html" class="nav-cta">Login</a>
+  </div>
+</header>
+<main class="page-wrap">
+  <section class="card card-lift" style="max-width: 520px; margin: 0 auto;">
+    <h1 class="display">Checkout</h1>
+    <p class="muted">Product: MAXFIT61 Keyboard</p>
+    <p class="price-tag" style="margin-top: 4px;">Rp 650.000</p>
+    <div class="payment-methods" style="margin-top: 26px; display: grid; gap: 10px;">
+      <span class="label-tag">Payment Methods</span>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+        <button type="button" class="btn btn-outline payment-option active" data-method="bca">BCA</button>
+        <button type="button" class="btn btn-outline payment-option" data-method="bni">BNI</button>
+        <button type="button" class="btn btn-outline payment-option" data-method="ovo">OVO</button>
+        <button type="button" class="btn btn-outline payment-option" data-method="credit">CREDIT CARD</button>
+        <button type="button" class="btn btn-outline payment-option" data-method="debit">DEBIT</button>
+      </div>
+    </div>
+    <div id="payment-details" class="card" style="margin-top: 22px; padding: 20px; background: rgba(255,255,255,0.04);">
+      <h2 class="title">BCA Virtual Account</h2>
+      <p class="muted">Use the BCA Virtual Account number below to complete your transfer.</p>
+      <div class="form-group" style="margin-top: 18px;">
+        <label class="form-label">VA Number</label>
+        <div class="input-field" style="padding: 12px 15px;">1234 5678 9012</div>
+      </div>
+      <div style="margin-top: 12px; color: var(--text); font-size: 14px; line-height: 1.65;">
+        <p>1. Open BCA Mobile or ATM.</p>
+        <p>2. Choose Transfer → Virtual Account.</p>
+        <p>3. Enter the VA number and complete the payment.</p>
+      </div>
+    </div>
+    <div class="form-group" style="margin-top: 22px;">
+      <label class="form-label">Email</label>
+      <input class="input-field" type="email" placeholder="Your Email">
+    </div>
+    <a class="btn btn-primary btn-full" href="login.html">Checkout</a>
+    <p style="text-align: center; margin-top: 22px;"><a class="tlink" href="index.html">Back Home</a></p>
+  </section>
+</main>
+<script>
+  const paymentOptions = document.querySelectorAll('.payment-option');
+  const paymentDetails = document.getElementById('payment-details');
+  const methodContent = {
+    bca: `
+      <h2 class="title">BCA Virtual Account</h2>
+      <p class="muted">Use the BCA Virtual Account number below to complete your transfer.</p>
+      <div class="form-group" style="margin-top: 18px;">
+        <label class="form-label">VA Number</label>
+        <div class="input-field" style="padding: 12px 15px;">1234 5678 9012</div>
+      </div>
+      <div style="margin-top: 12px; color: var(--text); font-size: 14px; line-height: 1.65;">
+        <p>1. Open BCA Mobile or ATM.</p>
+        <p>2. Choose Transfer → Virtual Account.</p>
+        <p>3. Enter the VA number and complete the payment.</p>
+      </div>
+    `,
+    bni: `
+      <h2 class="title">BNI Virtual Account</h2>
+      <p class="muted">Use the BNI Virtual Account number and payment steps via ATM or mobile banking.</p>
+      <div class="form-group" style="margin-top: 18px;">
+        <label class="form-label">VA Number</label>
+        <div class="input-field" style="padding: 12px 15px;">2100 3245 6789</div>
+      </div>
+      <div style="margin-top: 12px; color: var(--text); font-size: 14px; line-height: 1.65;">
+        <p>1. Open BNI Mobile Banking or visit an ATM.</p>
+        <p>2. Choose Transfer → Virtual Account.</p>
+        <p>3. Enter the VA number and confirm the payment.</p>
+      </div>
+    `,
+    ovo: `
+      <h2 class="title">OVO Payment</h2>
+      <p class="muted">A phone number and confirmation page will appear in the OVO app.</p>
+      <div class="form-group" style="margin-top: 18px;">
+        <label class="form-label">Phone / OVO ID</label>
+        <div class="input-field" style="padding: 12px 15px;">0812 3456 7890</div>
+      </div>
+      <div style="margin-top: 12px; color: var(--text); font-size: 14px; line-height: 1.65;">
+        <p>1. Open the OVO app.</p>
+        <p>2. Confirm the payment request.</p>
+        <p>3. Complete the transfer from your OVO balance.</p>
+      </div>
+    `,
+    credit: `
+      <h2 class="title">Credit Card</h2>
+      <p class="muted">Enter your credit card details below to continue.</p>
+      <div class="form-group" style="margin-top: 18px;">
+        <label class="form-label">Card Number</label>
+        <input class="input-field" type="text" placeholder="0000 0000 0000 0000">
+      </div>
+      <div class="grid-2" style="gap: 10px; margin-top: 10px;">
+        <div class="form-group">
+          <label class="form-label">Expiry</label>
+          <input class="input-field" type="text" placeholder="MM/YY">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CVV</label>
+          <input class="input-field" type="password" placeholder="●●●">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top: 10px;">
+        <label class="form-label">Name on Card</label>
+        <input class="input-field" type="text" placeholder="Cardholder Name">
+      </div>
+    `,
+    debit: `
+      <h2 class="title">Debit Card</h2>
+      <p class="muted">Enter your debit card details below to continue.</p>
+      <div class="form-group" style="margin-top: 18px;">
+        <label class="form-label">Card Number</label>
+        <input class="input-field" type="text" placeholder="0000 0000 0000 0000">
+      </div>
+      <div class="grid-2" style="gap: 10px; margin-top: 10px;">
+        <div class="form-group">
+          <label class="form-label">Expiry</label>
+          <input class="input-field" type="text" placeholder="MM/YY">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CVV</label>
+          <input class="input-field" type="password" placeholder="●●●">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top: 10px;">
+        <label class="form-label">Name on Card</label>
+        <input class="input-field" type="text" placeholder="Cardholder Name">
+      </div>
+    `
+  };
+  function setPaymentMethod(method) {
+    paymentOptions.forEach(option => {
+      option.classList.toggle('active', option.dataset.method === method);
+    });
+    paymentDetails.innerHTML = methodContent[method] || methodContent.bca;
+  }
+  paymentOptions.forEach(option => {
+    option.addEventListener('click', () => setPaymentMethod(option.dataset.method));
+  });
+</script>
+</body>
+</html>
